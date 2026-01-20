@@ -1,0 +1,29 @@
+# Test Coverage
+
+    create_rand : pytest, Checking if the number returned is 1 <= number => 3
+    createBlock : pytest, Checking if the correct grid length and block type is created.
+    create_Grid : pytest, Checks the length, width and empty-values are correct, checks Edgecase with 1x1 grid.
+    create_temp_grid : pytest, Copies Grid regardless of Index values, or size.
+    stop_condition : pytest, checks all possible active block True positions in a playable round of tetris (greater than 3x5 Matirx).
+    lose_condition : Checked if it can dicern a lost condition and distinguish between active and static block within spawn area.
+
+    UserInput : Manual test, when playing the game the only valid inputs are WASD and wasd the function will continue to loop unless the player inputs 1 of those 8 values (singularly). Test by inputing any key other than WASD (that includes words that may include the letters WASD) and the program shoudld print to terminal "non valid input. Please type W , A , S , or D".
+
+    Downward_Mouvement_Active : pytest, Tests the translation of the grid components down 1 row unless it is the last row of the grid. Tested with unubstructed mouvement (no values under), static ubstrocted movement ("s" block under) and last row ubstructed mouvement. These are tested within game conditions (#height >= 5, length >= 3).
+
+    PlayerInput_stop_condition : pytest, takes the player input and returns if they have the ability to move or not due to your input. Checked against the walls (left and right and moving in those directions to try to leave the grid bounds), and against static blocks. Tested within game conditions.
+
+    Player_input_Mouvement : pytest, Takes player input and translates the active block in such a manner (A - Left, D - Right, W/S - Wait/Stay). This only needs to check translation as PlayerInput_stop_condition() measures if the move is feasible before attempting it. Tested within game conditions.
+
+    Static_Grid: pytest, changes all "a" blocks to "s" blocks. Checked with multiple "a" and "s" blocks, no "a" blocks, no "s" blocks and no blocks. Tested within game conditions.
+
+    Change_Score : pytest, The function checks if there are any filled "s" rows and if there are adds 100 to your score. Testing for 0,1,2, and 3 filled rows and adds 0, 100, 200, or 300 to your score repectively.
+
+    Break_Static: pytest, This function Breaks static blocks if they are in a full row. Tests include, 1 full row, 2 full rows (seperated), no full rows, no static blocks, and full row of active blocks.
+
+    Move_Static : pytest, This function moves the rows of the Grid. Tests include, no rows to move, empty Grid, moving to the last row, and 2 rows to move.
+
+    Record_Scores: Manual test, Setting the program to lowest playable values will have you lose the fastest where then you are prompted to input your name. Note the values in Scores.txt file and see it update after inputing your name.
+    Read_Scores: Manual test, This function reads and displays the lines in Scores.txt. Check if the values match (this function has minimal logic to test).
+
+
